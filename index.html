@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tertulia Matemática · Memorias — Divagaciones en torno a los efectos del uso de la IA</title>
+<meta name="description" content="Memorias de la primera Tertulia Matemática (2 y 3 de diciembre de 2026, Konrad Lorenz): diez charlas sobre el impacto de la IA en las matemáticas y en la sociedad, con sus presentaciones y lecturas.">
+<meta property="og:title" content="Tertulia Matemática · Memorias">
+<meta property="og:description" content="Divagaciones en torno a los efectos del uso de la IA. Presentaciones y materiales de la primera tertulia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viajeradelaluz.github.io/tertulia-matematica-26/">
+<meta property="og:image" content="https://viajeradelaluz.github.io/tertulia-matematica-26/assets/foto-grupal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="glyphs" aria-hidden="true">
+    <span style="font-size:20rem; left:-2rem; top:6rem;">∫</span>
+    <span style="font-size:22rem; left:48%; top:8rem;">∑</span>
+    <span style="font-size:14rem; right:2%; top:22rem;">π</span>
+  </div>
+  <svg id="net" viewBox="0 0 400 300" aria-hidden="true"></svg>
+
+  <div class="wrap">
+    <div class="eyebrow">Primera</div>
+    <h1>Tertulia<br>Matemática</h1>
+    <p class="subtitle">Divagaciones en torno a los efectos del uso de la IA</p>
+    <div class="chips">
+      <div class="date"><strong>2 y 3 de diciembre</strong><small>Miércoles y jueves · 6:00 pm</small></div>
+      <div class="place"><strong>KL</strong><small>Salón 401</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Sobre la tertulia ===== -->
+  <h2 class="section" id="sobre">Sobre la tertulia</h2>
+  <div class="about">
+    <div class="about-text">
+      <p>Bienvenidos a las memorias de nuestra primera tertulia: un espacio para <strong>conversar y debatir sobre cómo la inteligencia artificial está cambiando las matemáticas y la sociedad</strong>.</p>
+      <p>La idea surgió entre estudiantes de la Facultad de Matemáticas e Ingenierías de la Fundación Universitaria Konrad Lorenz. Quienes expusimos cursamos distintos semestres, y la invitación quedó abierta a toda la facultad.</p>
+      <p>Gracias al profesor John A. Arredondo, quien nos impulsó a realizarla y gestionó con entusiasmo el espacio.</p>
+      <p class="about-link"><a class="link" href="assets/afiche.pdf">Ver el afiche</a></p>
+    </div>
+
+    <figure class="photo">
+      <img src="assets/foto-grupal.jpg" width="1280" height="795" loading="lazy"
+           alt="Foto grupal de los expositores y asistentes, de pie frente a un tablero digital en el salón">
+      <figcaption>Expositores y asistentes.</figcaption>
+    </figure>
+  </div>
+
+  <aside class="topics" aria-labelledby="temas-titulo">
+    <h3 id="temas-titulo">Temas que se conversaron</h3>
+    <ul>
+      <li><a class="topic" href="#charlas" data-tema="mate">
+        <span class="top"><b>Matemáticas y verificación</b><span class="count" data-count="mate">4 charlas</span></span>
+        <span class="txt">Qué significa demostrar cuando una máquina puede verificar y hasta proponer pruebas: la formalización en Lean, los avances recientes de la IA en investigación y los límites del cálculo en la obra de Smale.</span>
+        <span class="con">Torres · Hernández · Ortiz · Orduz</span></a></li>
+      <li><a class="topic" href="#charlas" data-tema="software">
+        <span class="top"><b>Software e IA</b><span class="count" data-count="software">3 charlas</span></span>
+        <span class="txt">Qué pasa con el código cuando lo escribe una IA: la deuda técnica que se acumula, el trabajo con agentes y por qué dirigirlos exige entender, especificar y verificar cada pieza.</span>
+        <span class="con">Meneses · Orduz · López</span></a></li>
+      <li><a class="topic" href="#charlas" data-tema="educacion">
+        <span class="top"><b>Educación y epistemología</b><span class="count" data-count="educacion">4 charlas</span></span>
+        <span class="txt">Qué es comprender y cómo se forma un matemático cuando la IA resuelve el problema: la distancia entre obtener un resultado y entenderlo, y por qué el conocimiento propio sigue dando valor.</span>
+        <span class="con">Hernández · Ortiz · Ramírez · Orduz</span></a></li>
+      <li><a class="topic" href="#charlas" data-tema="sociedad">
+        <span class="top"><b>Sociedad</b><span class="count" data-count="sociedad">2 charlas</span></span>
+        <span class="txt">Quién gana poder con la IA: las predicciones y los «profetas» tecnológicos, la dependencia de los Estados de unas pocas empresas, el papel de la sociedad civil y un paseo conversado por los efectos de la IA.</span>
+        <span class="con">Alfonso · Arredondo</span></a></li>
+      <li><a class="topic" href="#charlas" data-tema="aplicaciones">
+        <span class="top"><b>Aplicaciones</b><span class="count" data-count="aplicaciones">2 charlas</span></span>
+        <span class="txt">La IA llevada a problemas concretos: la metrología, o ciencia de la medición, y una herramienta de conciliación bancaria que una contadora usa cada mes.</span>
+        <span class="con">Curtidor · López</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- ===== Charlas ===== -->
+  <h2 class="section" id="charlas">Las charlas</h2>
+  <p class="lead">Las diez charlas, con un resumen de cada una y su presentación para revisarla con calma. Puedes filtrarlas por tema.</p>
+
+  <div class="filters" role="group" aria-label="Filtrar por tema">
+    <button class="filter" data-tema="todas" aria-pressed="true">Todas</button>
+    <button class="filter" data-tema="mate" aria-pressed="false">Matemáticas y verificación</button>
+    <button class="filter" data-tema="software" aria-pressed="false">Software e IA</button>
+    <button class="filter" data-tema="educacion" aria-pressed="false">Educación y epistemología</button>
+    <button class="filter" data-tema="sociedad" aria-pressed="false">Sociedad</button>
+    <button class="filter" data-tema="aplicaciones" aria-pressed="false">Aplicaciones</button>
+  </div>
+
+  <!-- ---------- Miércoles ---------- -->
+  <section class="day">
+    <h3>Miércoles 2 de diciembre <small>4 charlas</small></h3>
+    <ol class="grid">
+
+      <li class="card" data-temas="mate educacion software">
+        <a class="thumb" href="presentaciones/07-orduz-vibe-coding-vibe-math.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/07-orduz.jpg" alt="Primera lámina de la presentación de Félix Ernesto Orduz" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">07</span> Félix Ernesto Orduz</div>
+        <p class="title">Del Vibe Coding al Vibe Math: La transformación del quehacer matemático en la era de la inteligencia artificial</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Matemáticas</span><span class="tag">Educación</span><span class="tag">Software</span></div>
+        <p class="desc">Lo que ya vivió el software (del autocompletado a coordinar agentes) y lo que podría empezar a vivir la matemática, ahora que la herramienta también genera argumentos. Repasa anuncios recientes de pruebas asistidas por IA, aún en evaluación, y plantea su dilema como estudiante y arquitecto de software: ¿cómo usar la IA para aprender a demostrar y no solo para recibir el resultado? Propone entregar teoremas en Lean con repositorios en Git, y declarar con claridad el uso de IA.</p>
+        <div class="links">
+          <a class="btn" href="presentaciones/07-orduz-vibe-coding-vibe-math.pdf">Presentación (PDF)</a>
+          <a class="btn alt" href="presentaciones/07-orduz-vibe-coding-vibe-math-memes.pdf">Versión con memes</a>
+        </div>
+      </li>
+
+      <li class="card" data-temas="mate">
+        <a class="thumb" href="presentaciones/02-torres-lean-verificacion-demostraciones.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/02-torres.jpg" alt="Primera lámina de la presentación de Rodrigo Andrés Torres" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">02</span> Rodrigo Andrés Torres</div>
+        <p class="title">El uso de la inteligencia artificial para formalizar las demostraciones: Lean y sus distintas aplicaciones</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Matemáticas</span><span class="tag">Lean</span></div>
+        <p class="desc">¿Se puede escribir una demostración en un lenguaje que una máquina verifique? Explica qué es formalizar, cómo Lean lo logra con tipos dependientes, la correspondencia de Curry–Howard y un núcleo (kernel) que comprueba cada paso, y la biblioteca colaborativa Mathlib. Aclara qué garantiza Lean y qué no, y en qué etapas puede ayudar la IA, sin olvidar que una prueba plausible no es una prueba verificada.</p>
+        <div class="links"><a class="btn" href="presentaciones/02-torres-lean-verificacion-demostraciones.pdf">Presentación (PDF)</a></div>
+      </li>
+
+      <li class="card" data-temas="educacion mate">
+        <a class="thumb" href="presentaciones/05-ortiz-resultados-y-comprension.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/05-ortiz.jpg" alt="Primera lámina de la presentación de Kevin Andrés Ortiz" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">05</span> Kevin Andrés Ortiz</div>
+        <p class="title">Entre resultados y comprensión: el aprendizaje matemático en tiempos de inteligencia artificial</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Educación</span><span class="tag">Matemáticas</span></div>
+        <p class="desc">Si una IA puede resolver el problema, ¿para qué aprender matemáticas? Separa tres preguntas que solemos confundir: la validez formal de una prueba, la fidelidad de su formalización y la comprensión de quien la estudia. Con ejemplos en Lean, muestra que una prueba correcta no garantiza aprendizaje, y propone un ciclo para estudiar con IA: explorar, dialogar, formalizar, verificar y comprender.</p>
+        <div class="links"><a class="btn" href="presentaciones/05-ortiz-resultados-y-comprension.pdf">Presentación (PDF)</a></div>
+      </li>
+
+      <li class="card" data-temas="sociedad">
+        <a class="thumb" href="presentaciones/04-alfonso-predicciones-profetas-ia.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/04-alfonso.jpg" alt="Primera lámina de la presentación de Lady Johanna Alfonso" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">04</span> Lady Johanna Alfonso</div>
+        <p class="title">Predicciones y profetas de la IA</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Sociedad</span><span class="tag">Poder y política</span></div>
+        <p class="desc">Su tesis: el peligro no es la rebelión de la IA, sino la dependencia de los Estados de unas pocas empresas tecnológicas. Con textos de Carissa Véliz, James C. Scott y Steven Pinker, examina las predicciones como ejercicio de poder, el caso de Palantir como «máquina de legibilidad» y a los «profetas» de la IA, apocalípticos y optimistas. Cierra con el papel de la sociedad civil.</p>
+        <div class="links"><a class="btn" href="presentaciones/04-alfonso-predicciones-profetas-ia.pdf">Presentación (PDF)</a></div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ---------- Jueves ---------- -->
+  <section class="day">
+    <h3>Jueves 3 de diciembre <small>5 charlas · cierre del profesor John A. Arredondo</small></h3>
+    <ol class="grid">
+
+      <li class="card" data-temas="software">
+        <a class="thumb" href="presentaciones/01-meneses-codigo-ia-deuda-tecnica.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/01-meneses.jpg" alt="Primera lámina de la presentación de Miguel Ángel Meneses" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">01</span> Miguel Ángel Meneses</div>
+        <p class="title">El código generado por IA es deuda técnica con intereses altísimos</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Software</span></div>
+        <p class="desc">Revisa qué dicen los datos, qué no dicen y dónde se puede discrepar: la IA sí acelera tareas, pero aparecen señales de deuda como más duplicación y menos refactorización. Concluye que se vuelve deuda cuando nadie entiende ni verifica el código, y cierra con preguntas para debatir, como «¿mergearías código que no puedes explicar línea por línea?».</p>
+        <div class="links"><a class="btn" href="presentaciones/01-meneses-codigo-ia-deuda-tecnica.pdf">Presentación (PDF)</a></div>
+      </li>
+
+      <li class="card" data-temas="educacion">
+        <div class="thumb ph" aria-hidden="true"><span class="num">06</span><span class="lbl">Próximamente</span></div>
+        <div class="who"><span class="n">06</span> David Ernesto Ramírez</div>
+        <p class="title">El valor está en lo que sabes: IA integrada como multiplicador del conocimiento</p>
+        <div class="tags"><span class="tag">Educación</span></div>
+        <p class="desc">Una charla sobre la IA como multiplicador de lo que ya se sabe: el conocimiento propio sigue siendo lo que da valor al resultado.</p>
+        <div class="links"><span class="pending">Presentación próximamente</span></div>
+      </li>
+
+      <li class="card" data-temas="software aplicaciones">
+        <a class="thumb" href="presentaciones/10-lopez-de-usuario-a-director.html" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/10-lopez.jpg" alt="Escena inicial de la presentación de Juan Jacobo López" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">10</span> Juan Jacobo López</div>
+        <p class="title">Construcción de software real con IA · «De usuario a director»</p>
+        <div class="tags"><span class="tag fmt">Web interactiva</span><span class="tag">Software</span><span class="tag">Aplicaciones</span></div>
+        <p class="desc">Primero le pidió todo a la IA y no entendió nada. Luego construyó una herramienta de conciliación bancaria que una contadora usa cada mes, dirigiendo a los agentes función por función: entender primero, especificar, probar y validar con una persona. Explica cómo funcionan el modelo y su harness, por qué importa la ventana de contexto y por qué «la deuda no la crea la IA: la crea delegar sin comprender». El Mapa de memoria muestra cómo guarda cada proyecto su propia memoria.</p>
+        <div class="links">
+          <a class="btn" href="presentaciones/10-lopez-de-usuario-a-director.html">Presentación (web)</a>
+          <a class="btn alt" href="presentaciones/10-lopez-mapa-de-memoria.html">Mapa de memoria</a>
+        </div>
+      </li>
+
+      <li class="card" data-temas="aplicaciones">
+        <div class="thumb ph" aria-hidden="true"><span class="num">09</span><span class="lbl">Genially</span></div>
+        <div class="who"><span class="n">09</span> Andrea Carolina Curtidor</div>
+        <p class="title">IA aplicada a la metrología</p>
+        <div class="tags"><span class="tag fmt">Genially · enlace externo</span><span class="tag">Aplicaciones</span></div>
+        <p class="desc">Una mirada a cómo la inteligencia artificial entra en la metrología, la ciencia de la medición.</p>
+        <div class="links"><a class="btn" href="https://view.genially.com/6b10315abd1076e07baf7347" target="_blank" rel="noopener">Presentación (Genially) ↗</a></div>
+      </li>
+
+      <li class="card wide" data-temas="sociedad">
+        <div class="thumb ph" aria-hidden="true"><span class="num">08</span><span class="lbl">Conversada</span></div>
+        <div class="who"><span class="n">08</span> John A. Arredondo</div>
+        <p class="title">Un paseo cronológico por efectos varios de la IA</p>
+        <div class="tags"><span class="tag fmt">Conversada</span><span class="tag">Sociedad</span></div>
+        <p class="desc">Esta charla no tuvo diapositivas: se llevó como una conversación. El profesor John A. Arredondo cerró la tertulia con algunas reflexiones finales.</p>
+        <div class="links"><span class="pending">Charla conversada · sin presentación</span></div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ---------- Sin exposición ---------- -->
+  <section class="day">
+    <h3>Material compartido</h3>
+    <ol class="grid">
+      <li class="card wide" data-temas="mate educacion">
+        <a class="thumb" href="presentaciones/03-hernandez-smale-reconstruccion-epistemologica.pdf" tabindex="-1" aria-hidden="true"><img src="assets/miniaturas/03-hernandez.jpg" alt="Primera lámina de la presentación de José Leonardo Hernández" width="800" height="450" loading="lazy"></a>
+        <div class="who"><span class="n">03</span> José Leonardo Hernández</div>
+        <p class="title">Reconstrucción epistemológica en la obra de Smale: fundamentos propios, biología matemática y límites de la IA</p>
+        <div class="tags"><span class="tag fmt">PDF</span><span class="tag">Matemáticas</span><span class="tag">Epistemología</span></div>
+        <p class="desc">Un recorrido por la obra de Stephen Smale (Medalla Fields, 1966): su salto de la topología a los sistemas dinámicos, la herradura y el caos determinista, la morfogénesis y la biología matemática, y la computación sobre números reales. Termina en el Problema 18 de Smale, «¿cuáles son los límites de la inteligencia, tanto artificial como humana?».</p>
+        <p class="note">Leonardo no pudo asistir a la tertulia, pero compartió su presentación para que quede en estas memorias.</p>
+        <div class="links"><a class="btn" href="presentaciones/03-hernandez-smale-reconstruccion-epistemologica.pdf">Presentación (PDF)</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== Para seguir leyendo ===== -->
+  <h2 class="section" id="lecturas">Para seguir leyendo</h2>
+  <p class="lead">Algunas de las fuentes que citaron los expositores, por si quieres profundizar en un tema.</p>
+  <div class="reads">
+
+    <article class="read">
+      <h3><span class="n">01</span> Meneses · Código y deuda técnica</h3>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2603.28592" target="_blank" rel="noopener">Debt Behind the AI Boom</a><span>Liu et al., arXiv (2026)</span></li>
+        <li><a href="https://gitclear.com/the_ai_code_quality_maintainability_gap" target="_blank" rel="noopener">The Maintainability Gap</a><span>GitClear (2026)</span></li>
+        <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" target="_blank" rel="noopener">Announcing the 2025 DORA Report</a><span>Google Cloud</span></li>
+        <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a><span>METR (2025)</span></li>
+        <li><a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">We are Changing our Developer Productivity Experiment Design</a><span>METR (2026)</span></li>
+      </ul>
+    </article>
+
+    <article class="read">
+      <h3><span class="n">02</span> Torres · Lean y verificación formal</h3>
+      <ul>
+        <li><a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a><span>Sitio oficial del lenguaje y asistente de demostración</span></li>
+        <li><a href="https://leanprover-community.github.io/" target="_blank" rel="noopener">Lean community</a><span>Comunidad y biblioteca Mathlib</span></li>
+      </ul>
+    </article>
+
+    <article class="read">
+      <h3><span class="n">03</span> Hernández · Stephen Smale</h3>
+      <ul>
+        <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Smale/" target="_blank" rel="noopener">Stephen Smale (1930–)</a><span>O’Connor y Robertson, MacTutor</span></li>
+        <li><a href="https://paginas.matem.unam.mx/cprieto/biografias/biografias-de-matematicos/biografias-de-matematicos-p-t/smale-stephen" target="_blank" rel="noopener">Smale, Stephen</a><span>Prieto de Castro, UNAM</span></li>
+        <li><a href="http://www.smaleinstitute.com/problem.html" target="_blank" rel="noopener">Problem 18: Limits of intelligence</a><span>Smale Institute</span></li>
+        <li><a href="https://doi.org/10.1142/4424" target="_blank" rel="noopener">The Collected Papers of Stephen Smale</a><span>World Scientific (2000)</span></li>
+      </ul>
+    </article>
+
+    <article class="read">
+      <h3><span class="n">04</span> Alfonso · Predicciones y profetas</h3>
+      <ul>
+        <li><a href="https://mathandai.org/" target="_blank" rel="noopener">Math &amp; AI</a><span>Declaración de la comunidad matemática</span></li>
+        <li><a href="https://misanthropicstatement.com/" target="_blank" rel="noopener">The MisAnthropic Statement</a><span>Coalición de la sociedad civil</span></li>
+        <li class="plain">Carissa Véliz, <em>Profecía</em> (Debate, 2026)</li>
+        <li class="plain">James C. Scott, <em>Seeing Like a State</em> (Yale University Press, 1998)</li>
+        <li class="plain">Steven Pinker, «Will We All Go Together When We Go?» (Quillette, 2026)</li>
+      </ul>
+    </article>
+
+    <article class="read">
+      <h3><span class="n">05</span> Ortiz · Aprender matemáticas con IA</h3>
+      <ul>
+        <li><a href="https://terrytao.wordpress.com/2026/10/29/ai-mathematics-education-and-a-public-goods-problem/" target="_blank" rel="noopener">AI, Mathematics, Education, and a public goods problem</a><span>Ranade, en el blog de Terence Tao (2026)</span></li>
+        <li><a href="https://doi.org/10.4230/LIPIcs.ITP.2024.27" target="_blank" rel="noopener">Teaching Mathematics Using Lean and Controlled Natural Language</a><span>Massot, ITP (2024)</span></li>
+        <li><a href="https://doi.org/10.1007/s40751-025-00193-w" target="_blank" rel="noopener">Mathematics Students Coding Proofs with an Interactive Theorem Prover</a><span>Iannone y Thoma, Digital Experiences in Mathematics Education</span></li>
+        <li><a href="https://arxiv.org/abs/2610.08144" target="_blank" rel="noopener">Navier–Stokes lost in translation</a><span>Bastounis, Circelli y Hansen, arXiv (2026)</span></li>
+      </ul>
+    </article>
+
+    <article class="read">
+      <h3><span class="n">07 · 10</span> Dentro de sus presentaciones</h3>
+      <ul>
+        <li><a href="presentaciones/07-orduz-vibe-coding-vibe-math.pdf#page=15">Orduz · Lecturas comentadas</a><span>Siete anexos al final de su presentación: Tao, la Declaración de Leiden, la escala AIAS, Lean, Rocq y más</span></li>
+        <li><a href="presentaciones/10-lopez-de-usuario-a-director.html">López · Créditos y fuentes</a><span>Anthropic, Karpathy, Chroma y otras fuentes, en la última escena de su presentación</span></li>
+      </ul>
+    </article>
+
+  </div>
+
+  <blockquote class="quote">
+    <p>We are still here. We are very much alive. We are not going anywhere.</p>
+    <cite>Alessandro Maria Masullo</cite>
+  </blockquote>
+</main>
+
+<footer class="credits">
+  <div class="wrap">
+    <dl class="roles">
+      <div><dt>Organización y coordinación</dt><dd>Profesor John A. Arredondo · Fundación Universitaria Konrad Lorenz</dd></div>
+    </dl>
+    <p><strong>Derechos.</strong> Este sitio solo reúne y organiza las presentaciones. Los derechos de cada material pertenecen a sus autores, a quienes agradecemos por compartirlo.</p>
+    <p>Los resúmenes de cada charla son solo una guía rápida. Para el detalle y los matices, lo mejor es abrir la presentación.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de memoria</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0F17;--panel:#121826;--line:#232B38;--frame:#3A4354;--o:#F39220;--ink:#F4F1EA;--body:#A9B3C2;--hud:#7D8698}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{font:26px/1.4 Inter,Arial,sans-serif;color:var(--body)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center;background:var(--bg)}
+.vf{position:absolute;inset:0;pointer-events:none}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;color:var(--ink);margin:0;letter-spacing:.02em;line-height:.95}
+.mono{font-family:'Share Tech Mono',monospace;letter-spacing:.08em}
+.tag{font:28px 'Share Tech Mono',monospace;letter-spacing:.14em;color:var(--o);margin:0}
+/* barra superior e inferior */
+.top{position:absolute;left:110px;right:110px;top:62px;display:flex;justify-content:space-between;align-items:center}
+.top .mono{font-size:24px;color:var(--hud)}
+.nav{position:absolute;left:110px;right:110px;bottom:52px;display:flex;align-items:center;gap:28px}
+.chap{display:flex;gap:10px;flex:1}
+.chap button{flex:1;text-align:left;background:none;border:0;border-top:4px solid var(--line);padding:14px 0 0;font:24px 'Share Tech Mono',monospace;letter-spacing:.1em;color:var(--hud);cursor:pointer}
+.chap button.on{border-color:var(--o);color:var(--ink)}
+.chap button.done{border-color:#7a4a12}
+.arrows{display:flex;gap:12px;flex:none}
+.arrows button{font:24px 'Share Tech Mono',monospace;letter-spacing:.1em;color:var(--ink);background:transparent;border:2px solid var(--frame);padding:10px 22px;cursor:pointer}
+.arrows button:hover,.arrows button:focus-visible{border-color:var(--o);color:var(--o);outline:none}
+.arrows button:disabled{opacity:.3;cursor:default}
+.count{font:24px 'Share Tech Mono',monospace;color:var(--hud);min-width:90px;text-align:right}
+/* escenas */
+.scene{position:absolute;left:110px;right:110px;top:130px;bottom:150px;display:none}
+.scene.on{display:block}
+.scene.on .r{animation:in .55s ease-out both;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lead{font-size:34px;color:var(--body);margin:18px 0 0;max-width:1400px}
+.lead b{color:var(--ink);font-weight:600}
+/* portada */
+.cover h1{font-size:112px;margin-top:16px}
+.cover .lead{font-size:30px;margin-top:14px}
+.trio{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch;margin-top:40px}
+.card{background:var(--panel);padding:26px 32px 26px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border:2px solid transparent}
+.card:hover,.card:focus-visible{border-color:var(--o);outline:none}
+.card h2{font-size:72px}
+.card .big{font:400 54px 'Bebas Neue',sans-serif;color:var(--o);line-height:1}
+.card .big small{font:26px 'Share Tech Mono',monospace;color:var(--ink);letter-spacing:.06em;margin-left:10px}
+.card p{margin:0;font-size:25px}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow svg{width:70px;height:40px}
+.hint{margin-top:26px;font:26px 'Share Tech Mono',monospace;color:var(--hud);letter-spacing:.08em}
+.hint b{color:var(--o);font-weight:400}
+/* diagrama de sesión */
+.sess{display:grid;grid-template-columns:560px 1fr 560px;gap:0;margin-top:34px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px}
+.col .h{font:26px 'Share Tech Mono',monospace;letter-spacing:.12em;color:var(--o);margin:0 0 4px}
+.f{background:var(--panel);padding:10px 18px;border-left:4px solid var(--frame)}
+.f b{display:block;font:26px 'Share Tech Mono',monospace;color:var(--ink);letter-spacing:.03em;font-weight:400}
+.f span{font-size:22px;color:var(--body)}
+.f.key{border-left-color:var(--o)}
+.core{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:44px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px}
+.mid svg{width:70px;height:20px;flex:none}
+.ring{width:250px;height:250px;flex:none;border-radius:50%;border:3px solid var(--o);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ring h3{font-size:58px}
+.ring span{font:20px 'Share Tech Mono',monospace;color:var(--hud);letter-spacing:.06em;max-width:190px}
+.core p{margin:0;font-size:24px;max-width:380px}
+.shelf{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:18px}
+.shelf .h{font:24px 'Share Tech Mono',monospace;color:var(--hud);letter-spacing:.12em;margin-right:8px}
+.chip{font:24px 'Share Tech Mono',monospace;color:var(--body);border:2px solid var(--line);padding:6px 14px}
+.flowline{stroke:var(--o);stroke-width:3;fill:none;stroke-dasharray:10 10}
+.scene.on .flowline{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+/* listas de problemas */
+.rows{margin-top:44px}
+.row{display:grid;grid-template-columns:120px 470px 1fr;gap:34px;padding:20px 0;border-bottom:2px solid var(--line);align-items:start}
+.row .n{font:400 56px 'Bebas Neue',sans-serif;color:var(--frame);line-height:1}
+.row .t{font:400 44px 'Bebas Neue',sans-serif;color:var(--ink);letter-spacing:.03em;line-height:1}
+.row p{margin:0;font-size:26px}
+.row p b{color:var(--ink);font-weight:600}
+.row.star .n,.row.star .t{color:var(--o)}
+.rows.tight{margin-top:26px}
+.rows.tight .row{padding:11px 0;grid-template-columns:175px 480px 1fr;align-items:center}
+.rows.tight .row .n{font-size:38px}
+.rows.tight .row .t{font-size:36px}.rows.tight .row p{font-size:24px}
+/* anécdota */
+.quote{margin-top:60px;font:400 96px/1.02 'Bebas Neue',sans-serif;color:var(--ink);max-width:1550px;letter-spacing:.01em}
+.quote em{font-style:normal;color:var(--o)}
+.beats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px}
+.beat .k{font:26px 'Share Tech Mono',monospace;color:var(--o);letter-spacing:.12em;margin:0 0 10px}
+.beat p{margin:0;font-size:30px;color:var(--ink)}
+/* criterios */
+.crit{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 56px;margin-top:48px}
+.cr{border-left:4px solid var(--o);padding:6px 0 6px 24px}
+.cr .k{font:26px 'Share Tech Mono',monospace;color:var(--o);letter-spacing:.1em;margin:0 0 6px}
+.cr p{margin:0;font-size:28px;color:var(--ink)}
+.cr p span{color:var(--body)}
+/* agentes */
+.agents{position:absolute;left:0;top:220px;width:1700px;height:560px}
+.agents svg{position:absolute;left:0;top:0;width:1060px;height:560px;overflow:visible}
+.agents text{font-family:'Share Tech Mono',monospace;font-size:24px;fill:var(--ink)}
+.side{position:absolute;left:1130px;top:30px;width:570px}
+.step{display:flex;gap:20px;margin:0 0 30px}
+.step .n{font:400 60px 'Bebas Neue',sans-serif;color:var(--o);line-height:.9;flex:none;width:44px}
+.step p{margin:0;font-size:28px;color:var(--ink)}
+.step p span{display:block;color:var(--body);font-size:24px;margin-top:4px}
+/* cierre */
+.end h1{font-size:150px;margin-top:30px}
+.laws{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:80px}
+.law .n{font:400 90px 'Bebas Neue',sans-serif;color:var(--o);line-height:1}
+.law h3{font-size:56px;margin:6px 0 10px}
+.law p{margin:0;font-size:27px}
+.rule{position:absolute;left:0;bottom:0;font:27px 'Share Tech Mono',monospace;color:var(--ink);letter-spacing:.06em}
+.rule span{color:var(--o)}
+@media (prefers-reduced-motion:reduce){.scene.on .r{animation:none;opacity:1;transform:none}.scene.on .flowline{animation:none}}
+</style>
+</head>
+<body>
+<div id="wrap"><div class="stage" id="stage">
+<svg class="vf" viewBox="0 0 1920 1080" aria-hidden="true"><g fill="none" stroke="#3A4354" stroke-width="3"><path d="M48 128V48H128"/><path d="M1792 48H1872V128"/><path d="M48 952V1032H128"/><path d="M1792 1032H1872V952"/></g></svg>
+<div class="top"><span class="mono"><span style="color:var(--o)">●</span> DETRÁS DE CÁMARAS</span><span class="mono" id="where"></span></div>
+<main id="scenes"></main>
+<nav class="nav" aria-label="Navegación">
+ <div class="chap" id="chap"></div>
+ <span class="count" id="count"></span>
+ <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">SIGUIENTE →</button></div>
+</nav>
+</div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ARW='<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M2 20H60" stroke="#F39220" stroke-width="3"/><path d="M48 8L64 20L48 32" fill="none" stroke="#F39220" stroke-width="3"/></svg>';
+
+/* ---------- sesión: lee → trabaja → escribe ---------- */
+function session(o){
+ const card=(f,d)=>`<div class="f${f[2]?' key':''} r" style="--d:${d}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`;
+ const A='<svg viewBox="0 0 70 20" aria-hidden="true"><path class="flowline" d="M2 10H56"/><path d="M50 3L64 10L50 17" fill="none" stroke="#F39220" stroke-width="3"/></svg>';
+ return `<p class="tag r">${o.tag}</p><h1 class="r" style="font-size:96px;margin-top:10px;--d:.05">Así recuerda entre sesiones</h1>
+ <p class="lead r" style="--d:.15;font-size:30px;margin-top:12px">${o.lead}</p>
+ <div class="sess">
+  <div class="col"><p class="h r" style="--d:.2">1 · AL EMPEZAR, LEE</p>${o.read.map((f,i)=>card(f,.3+i*.12)).join('')}</div>
+  <div class="core r" style="--d:.9"><div class="mid">${A}<div class="ring"><h3>${o.core}</h3><span>${o.coreSub}</span></div>${A}</div><p>${o.coreNote}</p></div>
+  <div class="col"><p class="h r" style="--d:1.4">2 · AL TERMINAR, ESCRIBE</p>${o.write.map((f,i)=>card(f,1.5+i*.12)).join('')}</div>
+ </div>
+ <div class="shelf r" style="--d:2"><span class="h">CASI NUNCA CAMBIA</span>${o.shelf.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
+ <p class="rule r" style="--d:2.2;position:static;margin-top:16px">${o.rule}</p>`;
+}
+function rows(o){
+ return `<p class="tag r">${o.tag}</p><h1 class="r" style="font-size:96px;margin-top:12px;--d:.05">${o.title}</h1>${o.lead?`<p class="lead r" style="--d:.15">${o.lead}</p>`:''}
+ <div class="rows${o.tight?' tight':''}">`+o.items.map((it,i)=>`<div class="row${it[3]?' star':''} r" style="--d:${.3+i*.18}"><span class="n">${esc(it[0])}</span><span class="t">${esc(it[1])}</span><p>${it[2]}</p></div>`).join('')+`</div>`;
+}
+
+/* ---------- escenas ---------- */
+const S=[];
+S.push({ch:0,where:'',html:`<div class="cover">
+ <p class="tag r">LA MEMORIA DE LA IA</p>
+ <h1 class="r" style="--d:.1">Claude no recuerda nada<br>entre una sesión y otra</h1>
+ <p class="lead r" style="--d:.3">Por eso cada proyecto tiene <b>archivos que le sirven de memoria</b>: los lee al empezar y los escribe al terminar. Estos son tres proyectos míos, en tres momentos distintos.</p>
+ <div class="trio">
+  <div class="card r" style="--d:.5" data-go="1" tabindex="0"><p class="tag">NACE</p><h2>RASTER</h2><div class="big">1<small>SESIÓN A LA VEZ</small></div><p>El más nuevo. Así arranca un proyecto.</p></div>
+  <div class="arrow r" style="--d:.7">${ARW}</div>
+  <div class="card r" style="--d:.8" data-go="3" tabindex="0"><p class="tag">CRECE</p><h2>PRODIGIA</h2><div class="big">22<small>AGENTES</small></div><p>El más grande. Un equipo de IAs en paralelo.</p></div>
+  <div class="arrow r" style="--d:1">${ARW}</div>
+  <div class="card r" style="--d:1.1" data-go="6" tabindex="0"><p class="tag">SE USA</p><h2>CONCILIADOR</h2><div class="big">6<small>RONDAS DE CORRECCIÓN</small></div><p>El que usa una contadora real cada mes. De aquí salió otro producto: <b style="color:var(--ink);font-weight:600">Tino</b>.</p></div>
+ </div>
+ <p class="hint r" style="--d:1.4">PRESIONE <b>→</b> PARA EMPEZAR</p></div>`});
+
+/* RASTER */
+S.push({ch:1,where:'NACE · RASTER',html:session({tag:'NACE · RASTER',
+ lead:'Un comando la <b>obliga</b> a leer antes de trabajar y a escribir antes de cerrar.',
+ read:[['CLAUDE.md','Las reglas de la casa. Se carga solo.',1],['BITÁCORA','La última entrada dice qué sigue',1],['ROADMAP','En qué etapa va el proyecto'],['DISEÑO','Las reglas visuales']],
+ write:[['BITÁCORA','Siempre: qué hice, qué falló, qué sigue',1],['DECISIONES','Si decidí algo (D-001, D-002…)'],['ROADMAP','Si cambió la etapa']],
+ core:'LA SESIÓN',coreSub:'/EMPEZAR → /BITACORA',coreNote:'Una sola sesión, en orden.',
+ shelf:['Manual de marca','Ficha del producto','README'],
+ rule:'SI HAY CAMBIOS Y LA BITÁCORA NO SE TOCÓ, <span>NO LA DEJA CERRAR</span>'})});
+S.push({ch:1,where:'NACE · RASTER',html:rows({tag:'NACE · RASTER',title:'Lo que se dañó y cómo se arregló',items:[
+ ['01','Una regla olvidada','Quedó guardada pero no en el índice, y la sesión siguiente no la cargó. <b>Se agregó al índice.</b>'],
+ ['02','Instrucciones viejas','El documento de pruebas decía algo que ya no funcionaba. <b>Se corrigió el documento.</b>'],
+ ['03','Un apagón','La sesión se cortó a medias. <b>La siguiente revisó lo que había antes de tocarlo</b> y siguió desde ahí.']]})});
+
+/* PRODIGIA */
+S.push({ch:2,where:'CRECE · PRODIGIA',html:session({tag:'CRECE · PRODIGIA',
+ lead:'Unos 170 documentos; 15 son su memoria. <b>Antes de trabajar, cada agente aparta su área.</b>',
+ read:[['AGENTS.md','Las reglas que leen todos los agentes',1],['ACTIVE.md','Quién está trabajando en qué',1],['PROGRESO.md','La bitácora: más de 4.000 líneas']],
+ write:[['PROGRESO.md','Una entrada nueva, siempre al final',1],['ACTIVE.md','Libera el área que apartó',1],['nota «seguir»','Para la próxima sesión']],
+ core:'EL EQUIPO',coreSub:'ORQUESTADOR + 22',coreNote:'Varias sesiones al mismo tiempo.',
+ shelf:['Especificación del juego','Índice de agentes','Reglas: construí → verifiqué','Glosario'],
+ rule:'POR ENCIMA DE TODO: <span>SI UN ARCHIVO CONTRADICE AL CÓDIGO, GANA EL CÓDIGO</span>'})});
+S.push({ch:2,where:'CRECE · PRODIGIA',agents:true,html:`<p class="tag r">CRECE · PRODIGIA</p><h1 class="r" style="font-size:100px;margin-top:12px;--d:.05">Un equipo trabajando en paralelo</h1>
+ <div class="agents"><svg id="asvg" viewBox="0 0 1060 560" aria-label="El orquestador reparte tareas a agentes por área, que apartan y liberan su área en ACTIVE.md"></svg>
+ <div class="side">
+  <div class="step r" style="--d:.4"><span class="n">1</span><p>El orquestador reparte el trabajo<span>Frontend, backend, seguridad, pruebas…</span></p></div>
+  <div class="step r" style="--d:.8"><span class="n">2</span><p>Cada agente aparta su área<span>Queda anotado en ACTIVE.md</span></p></div>
+  <div class="step r" style="--d:1.2"><span class="n">3</span><p>Trabaja, verifica y la libera<span>Así dos agentes no tocan lo mismo</span></p></div>
+ </div></div>
+ <p class="rule r" style="--d:1.5">EL ORQUESTADOR LES MANDÓ INSTRUCCIONES NUEVAS MIENTRAS TRABAJABAN <span>165 VECES</span></p>`});
+S.push({ch:2,where:'CRECE · PRODIGIA',html:rows({tag:'CRECE · PRODIGIA',title:'Lo que se dañó y cómo se arregló',items:[
+ ['01','Instrucciones que se contradecían','Las reglas de todos los agentes tenían un dato viejo y el código ya iba más adelante. <b>Se corrigieron primero, porque todos las leen.</b>'],
+ ['02','Dos sesiones pisándose','Aparecieron archivos que ninguna sesión recordaba. <b>Desde entonces, apartar el área es obligatorio.</b>'],
+ ['03','Errores que se repetían','Responder en inglés, publicar con el correo equivocado. <b>Cada uno se volvió una nota de memoria con su porqué.</b>']]})});
+
+/* CONCILIADOR */
+S.push({ch:3,where:'SE USA · CONCILIADOR',html:session({tag:'SE USA · CONCILIADOR',
+ lead:'Aquí no hay CLAUDE.md. <b>La memoria es una sola bitácora</b>, y cada ronda empieza con un correo de la contadora.',
+ read:[['Correo de la contadora','Qué está mal, con ejemplos',1],['spec_conciliacion.md','La bitácora: la última corrección y lo pendiente',1]],
+ write:[['spec_conciliacion.md','Una sección nueva: CORRECCIÓN v2 … v14',1],['Manual de uso','Para la contadora, en HTML y PDF'],['LEAME del correo','Qué llegó y qué se hizo']],
+ core:'LA RONDA',coreSub:'UNA POR CORREO',coreNote:'Antes de tocar nada, se guarda una copia del spec.',
+ shelf:['Los correos (son la entrada)','Copias de respaldo','Pruebas para comparar versiones'],
+ rule:'EL ÚLTIMO VERIFICADOR NO ES LA IA: <span>ES LA CONTADORA</span>'})});
+S.push({ch:3,where:'SE USA · CONCILIADOR',html:rows({tag:'SE USA · CONCILIADOR',title:'Las correcciones de la contadora',tight:1,
+ lead:'Cada ronda: qué reportó ella → <b>por qué ni yo ni la IA lo vimos</b>.',items:[
+ ['RONDA 0','Buscar solo por cédula','La idea inicial solo decía "busca las cédulas". <b>Ella pidió cédula + valor + fecha.</b>'],
+ ['RONDA 1','"Todo sale sin fecha"','Se probó con un archivo de ejemplo bonito; <b>los reales traían fechas como texto.</b>'],
+ ['RONDA 2','Juntaba el viernes con el fin de semana','La regla se dedujo de un mes y <b>se validó contra ese mismo mes.</b>'],
+ ['RONDA 3','Diferencias que no son errores','Centavos de redondeo, traslados entre cuentas propias. <b>Ahora tienen su propio estado.</b>'],
+ ['RONDA 4','Bancos mezclados en una hoja','Había 3 casillas para 6 cuentas, y <b>una práctica contable que solo estaba en su cabeza.</b>'],
+ ['RONDA 5','"Estos pagos existen y dice que no"','<b>La IA descartaba los pagos de empresas</b> por su cuenta. Nadie se lo pidió.',1]]})});
+S.push({ch:3,where:'SE USA · CONCILIADOR',html:`<p class="tag r">★ RONDA 5 · LA QUE CUENTO</p>
+ <p class="quote r" style="--d:.2">"Estos nueve pagos están en el banco y en el auxiliar, <em>y tu programa dice que no existen.</em>"</p>
+ <div class="beats">
+  <div class="beat r" style="--d:.8"><p class="k">QUÉ PASÓ</p><p>La IA había decidido, por su cuenta, ignorar los pagos hechos por empresas.</p></div>
+  <div class="beat r" style="--d:1.1"><p class="k">ES COMO</p><p>Quien limpia la casa y bota algo importante. Parecía razonable; nadie lo pidió.</p></div>
+  <div class="beat r" style="--d:1.4"><p class="k">LA LECCIÓN</p><p>La IA escribe rápido. Quien conoce el negocio es quien ve lo que falta.</p></div>
+ </div>`});
+S.push({ch:3,where:'SE USA · CONCILIADOR',html:`<p class="tag r">SE USA · CONCILIADOR</p><h1 class="r" style="font-size:96px;margin-top:12px;--d:.05">Lo que no estaba en los datos</h1>
+ <p class="lead r" style="--d:.15">Reglas que definió la contadora y que <b>ninguna IA habría adivinado</b>.</p>
+ <div class="crit">
+  <div class="cr r" style="--d:.3"><p class="k">CUENTA DE AHORROS</p><p>Cédula + valor + fecha exactos. <span>Los traslados internos, solo por valor y fecha.</span></p></div>
+  <div class="cr r" style="--d:.45"><p class="k">CUENTA CORRIENTE</p><p>Punteo por valor y fecha. <span>El banco no trae la identificación.</span></p></div>
+  <div class="cr r" style="--d:.6"><p class="k">COOPERATIVA</p><p>Lo que es crédito en un lado es débito en el otro. <span>Y aparece un día hábil después.</span></p></div>
+  <div class="cr r" style="--d:.75"><p class="k">FIN DE SEMANA</p><p>Sábado y domingo van juntos; el viernes va solo. <span>Los festivos, al siguiente día hábil.</span></p></div>
+  <div class="cr r" style="--d:.9"><p class="k">FIN DE MES</p><p>Ciertos cargos del banco se contabilizan al cierre. <span>Hay que sacarlos de la suma diaria.</span></p></div>
+  <div class="cr r" style="--d:1.05"><p class="k">GENERAL</p><p>Una hoja por banco. <span>Nunca mezclar.</span></p></div>
+ </div>`});
+
+/* CIERRE */
+S.push({ch:4,where:'',html:`<div class="end"><p class="tag r">LO QUE TIENEN EN COMÚN</p><h1 class="r" style="--d:.1">No hay una forma correcta</h1>
+ <div class="laws">
+  <div class="law r" style="--d:.5"><span class="n">1</span><h3>Lee antes</h3><p>Cada sesión empieza leyendo dónde quedó la anterior.</p></div>
+  <div class="law r" style="--d:.8"><span class="n">2</span><h3>Escribe después</h3><p>Lo que se hizo, lo que falló y lo que sigue. Siempre.</p></div>
+  <div class="law r" style="--d:1.1"><span class="n">3</span><h3>Alguien real verifica</h3><p>La IA hace el trabajo. Quien conoce el tema dice si está bien.</p></div>
+ </div></div>`});
+
+const CH=['INICIO','RASTER','PRODIGIA','CONCILIADOR','CIERRE'];
+const firstOf=CH.map((_,c)=>S.findIndex(s=>s.ch===c));
+const $=s=>document.querySelector(s);
+$('#scenes').innerHTML=S.map((s,i)=>`<section class="scene" id="s${i}" aria-label="Escena ${i+1}">${s.html}</section>`).join('');
+$('#chap').innerHTML=CH.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('');
+document.querySelectorAll('#chap button').forEach(b=>b.onclick=()=>go(firstOf[+b.dataset.c]));
+document.querySelectorAll('[data-go]').forEach(c=>{c.onclick=()=>go(+c.dataset.go);c.onkeydown=e=>{if(e.key==='Enter')go(+c.dataset.go)}});
+let cur=0;
+function go(i){
+ cur=Math.max(0,Math.min(S.length-1,i));
+ document.querySelectorAll('.scene').forEach((el,k)=>{el.classList.remove('on');if(k===cur){void el.offsetWidth;el.classList.add('on')}});
+ const s=S[cur];$('#where').textContent=s.where;
+ document.querySelectorAll('#chap button').forEach((b,k)=>{b.classList.toggle('on',k===s.ch);b.classList.toggle('done',k<s.ch)});
+ $('#count').textContent=(cur+1)+' / '+S.length;
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
+ $('#next').textContent=cur===0?'EMPEZAR →':'SIGUIENTE →';
+ if(s.agents)agents();
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'||e.key==='Escape')go(0);
+ else if(e.key==='End')go(S.length-1);
+ else if(/^[1-3]$/.test(e.key))go(firstOf[+e.key]);
+});
+const st=$('#stage');function fit(){st.style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+addEventListener('resize',fit);fit();
+
+/* agentes animados */
+let anim=0;
+function agents(){
+ cancelAnimationFrame(anim);
+ const sv=document.getElementById('asvg'),C={x:430,y:280},R=215;
+ const ring=['frontend','backend','seguridad','gameplay','revisión','contenido','pruebas','docs','+14 más'];
+ const AN=ring.map((d,i)=>{const a=-Math.PI/2+i*(2*Math.PI/ring.length);return{x:C.x+R*Math.cos(a),y:C.y+R*Math.sin(a),d}});
+ let h='';
+ AN.forEach(n=>h+=`<line x1="${C.x}" y1="${C.y}" x2="${n.x}" y2="${n.y}" stroke="#3A4354" stroke-width="2"/>`);
+ h+=`<line x1="${C.x}" y1="${C.y}" x2="850" y2="${C.y}" stroke="#3A4354" stroke-width="2" stroke-dasharray="6 8"/>`;
+ AN.forEach(n=>{const left=n.x<C.x-20,right=n.x>C.x+20,anc=left?'end':right?'start':'middle',dx=left?-22:right?22:0,dy=(!left&&!right)?(n.y<C.y?-24:44):8;
+  h+=`<circle cx="${n.x}" cy="${n.y}" r="12" fill="#121826" stroke="#F4F1EA" stroke-width="2"/><text x="${n.x+dx}" y="${n.y+dy}" text-anchor="${anc}" ${n.d==='+14 más'?'fill="#7D8698"':''}>${n.d}</text>`});
+ h+=`<circle cx="${C.x}" cy="${C.y}" r="92" fill="#0B0F17" stroke="#F39220" stroke-width="3"/><text x="${C.x}" y="${C.y+8}" text-anchor="middle" fill="#F39220">ORQUESTADOR</text>`;
+ h+=`<rect x="850" y="236" width="210" height="90" fill="#F4F1EA"/><text x="955" y="276" text-anchor="middle" style="fill:#0B0F17">ACTIVE.md</text><text x="955" y="308" text-anchor="middle" style="fill:#3A4354;font-size:20px">quién tiene qué</text><g id="dots"></g>`;
+ sv.innerHTML=h;
+ const g=document.getElementById('dots'),real=AN.filter(n=>n.d!=='+14 más');
+ g.innerHTML=real.map((_,i)=>`<circle r="9" fill="#F39220" id="d${i}"/><circle r="7" fill="#F4F1EA" id="c${i}"/>`).join('');
+ const T=performance.now(),ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=now=>{const s=((now-T)/1000)%6.5;
+  real.forEach((n,i)=>{const st=.4+i*.18,go=ease((s-st)/.9),ret=ease((s-st-1.6)/.9),cl=ease((s-st-2.7)/.8);
+   const d=document.getElementById('d'+i),c=document.getElementById('c'+i);if(!d)return;
+   let x,y;if(s-st<1.6){x=C.x+(n.x-C.x)*go;y=C.y+(n.y-C.y)*go}else{x=n.x+(C.x-n.x)*ret;y=n.y+(C.y-n.y)*ret}
+   d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('opacity',s<st?0:1);
+   c.setAttribute('cx',C.x+(955-C.x)*cl);c.setAttribute('cy',C.y);c.setAttribute('opacity',(cl>0&&cl<1)?1:0)});
+  if(S[cur].agents)anim=requestAnimationFrame(step)};
+ if(!reduce)anim=requestAnimationFrame(step);
+}
+go(0);
+}
+</script>
+</body>
+</html>

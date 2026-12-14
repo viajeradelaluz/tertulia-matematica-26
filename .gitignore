@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Google Drive
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Claude Code (config local)
+.claude/settings.local.json
